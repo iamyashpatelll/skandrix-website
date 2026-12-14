@@ -112,10 +112,10 @@ const Connect = () => {
                   <div>
                     <h3 className="font-bold text-lg mb-2">Call Us</h3>
                     <a
-                      href="tel:+917046664299"
+                      href="tel:+917046664922"
                       className="text-gray-600 hover:text-black transition-colors"
                     >
-                      +91 70466 64299
+                      +91 70466 64922
                     </a>
                   </div>
                 </CardContent>
