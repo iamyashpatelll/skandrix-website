@@ -70,7 +70,7 @@ const Footer = () => {
                 <Mail size={18} />
               </a>
               <a
-                href="tel:+917046664299"
+                href="tel:+917046664922"
                 aria-label="Phone"
                 className="w-[42px] h-[42px] rounded-full border border-white/20 flex items-center justify-center text-white/85 hover:bg-white hover:text-black hover:border-white transition-colors"
               >
