@@ -66,7 +66,7 @@ const Header = () => {
   }, [isMobileMenuOpen]);
 
   const navLinks = [
-    { path: '/', label: 'Startup Program' },
+    { path: '/', label: 'Startup Programme' },
     { path: '/technology', label: 'Technology' },
     { path: '/startups', label: 'Startups' }
   ];
