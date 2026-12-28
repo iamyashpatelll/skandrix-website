@@ -76,22 +76,6 @@ const css = `
 .skh .symbol{width:42px;height:42px;border-radius:12px;background:#0a0a0a;color:#fff;display:grid;place-items:center;font-size:18px;margin-bottom:16px;transition:transform .3s ease}
 .skh .card:hover .symbol{transform:rotate(-6deg) scale(1.06)}
 
-/* Pricing strip */
-.skh .pricing-strip{padding:0 0 72px;background:#fafafa}
-.skh .pricing-panel{display:grid;grid-template-columns:1.05fr 1fr 1fr;align-items:center;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.05);overflow:hidden}
-.skh .pricing-intro{padding:30px}
-.skh .pricing-intro h2{font-size:clamp(22px,2.6vw,31px);margin:8px 0}
-.skh .pricing-intro p{font-size:13px;color:var(--muted);margin:0;line-height:1.65}
-.skh .pricing-amount{padding:26px 30px;border-left:1px solid var(--line);border-right:1px solid var(--line);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
-.skh .pricing-amount strong{font-size:clamp(48px,6vw,72px);line-height:1;letter-spacing:-.075em;font-weight:800}
-.skh .pricing-amount span{display:block;font-size:13px;margin-top:7px;font-weight:600}
-.skh .pricing-amount p{font-size:12px;color:var(--muted);line-height:1.6;margin:14px 0 0}
-.skh .pricing-details{padding:26px 28px}
-.skh .pricing-details ul{padding:0;margin:0;list-style:none;display:grid;gap:10px}
-.skh .pricing-details li{font-size:13px;color:#2a2a2e;display:flex;gap:10px;align-items:flex-start}
-.skh .pricing-details li:before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:#0a0a0a;color:#fff;font-size:10px;display:grid;place-items:center;font-weight:800;margin-top:1px}
-.skh .pricing-caption{font-size:11px;color:#8a8a90;margin:14px 0 0}
-.skh .pricing-foot{text-align:center;color:var(--muted);font-size:13px;margin:18px auto 0;max-width:760px}
 
 /* Hybrid */
 .skh .hybrid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -130,7 +114,6 @@ const css = `
 .skh .step:hover:before{background:#0a0a0a;color:#fff}
 .skh .step h3{font-size:17px;margin:16px 0 8px}
 .skh .step p{font-size:13px;color:var(--muted);margin:0;line-height:1.65}
-.skh .proof-note{border:1px dashed #cfcfd4;border-radius:15px;padding:17px;color:var(--muted);font-size:12px;margin-top:22px;background:#fff}
 
 /* Initiative: the one dark accent block */
 .skh .initiative{padding:48px;border-radius:28px;background:#0a0a0a;color:#fff;overflow:hidden;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.18)}
@@ -162,14 +145,12 @@ const css = `
 .skh .cta-band .eyebrow{justify-content:center}
 .skh .cta-band h2{max-width:760px;margin:12px auto 15px}
 .skh .cta-band p{color:var(--muted);max-width:600px;margin:0 auto 26px}
-.skh .fineprint{font-size:11px;color:#9a9aa0;margin:28px auto 0;max-width:850px;line-height:1.6}
 
 @media(max-width:900px){
   .skh .hero{min-height:auto;padding:110px 0 56px}
   .skh .hero-grid{grid-template-columns:1fr;gap:10px}.skh .hero-visual{min-height:380px}
   .skh .hybrid-grid{grid-template-columns:1fr}.skh .hybrid-result{align-items:flex-start;flex-direction:column}
-  .skh .pricing-panel{grid-template-columns:1fr 1fr}.skh .pricing-intro{grid-column:1/-1;padding-bottom:16px}.skh .pricing-amount{border-left:0;border-top:1px solid var(--line)}
-  .skh .pricing-details{border-top:1px solid var(--line)}
+  
   .skh .services-grid{grid-template-columns:repeat(2,1fr)}
   .skh .initiative-top{grid-template-columns:1fr}
   .skh .process{grid-template-columns:repeat(2,1fr)}
@@ -181,8 +162,7 @@ const css = `
   .skh .orb{width:250px;height:250px}.skh .orbit{width:330px;height:145px}.skh .orbit.two{width:320px;height:130px}
   .skh .core{width:150px;height:150px}.skh .core strong{font-size:28px}
   .skh .fc1{left:-4px;top:28px}.skh .fc2{right:-4px;top:90px}.skh .fc3{left:0;bottom:22px}
-  .skh .pricing-panel{grid-template-columns:1fr}.skh .pricing-intro{grid-column:auto}
-  .skh .pricing-amount{border-right:0}
+  
   .skh .section{padding:68px 0}.skh .model-grid,.skh .services-grid,.skh .founder-grid{grid-template-columns:1fr}
   .skh .model-card{min-height:0}
   .skh .initiative{padding:28px 20px}.skh .audience-grid{grid-template-columns:1fr}
@@ -273,35 +253,38 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="pricing-strip" aria-label="Transparent engineering pricing">
+      <section className="section" id="build">
         <div className="wrap">
-          <div className="pricing-panel rv">
-            <div className="pricing-intro">
-              <div className="kicker">Straightforward. Transparent. Built to make ideas happen.</div>
-              <h2>Don't let development costs stop you from building.</h2>
-              <p>Get experienced, AI-enabled engineering without the traditional price tag. Whether you're a founder, student, independent builder or institution, there's a more accessible way to bring your next idea to life.</p>
-              <Link className="btn btn-primary" to="/connect" style={{ marginTop: 18 }}>Apply to the programme ↗</Link>
+          <div className="initiative on-dark rv">
+            <div className="initiative-top">
+              <div>
+                <div className="eyebrow">An initiative to make building more accessible</div>
+                <h2>Big ideas shouldn't wait for big budgets.</h2>
+                <p className="lead">Build your idea, launch a product or bring your next project to life with Skandrix. Get access to AI-powered, human-led engineering for just <strong style={{ color: '#fff' }}>$10 per hour</strong>, with practical support that goes beyond technology.</p>
+                <div className="chips">
+                  <span className="chip">Real engineering, not just vibe coding</span>
+                  <span className="chip">AI-assisted delivery</span>
+                  <span className="chip">Human expertise</span>
+                  <span className="chip">More than technology</span>
+                </div>
+              </div>
+              <div className="initiative-price">
+                <div className="price">$10</div>
+                <small>per engineering hour</small>
+                <Link className="btn btn-primary" to="/build-with-us">Explore the programme ↗</Link>
+              </div>
             </div>
-            <div className="pricing-amount">
-              <strong>$10</strong>
-              <span>per engineering hour</span>
-              <p>One clear hourly rate. No confusing pricing tiers. No surprise developer-rate changes.</p>
+            <div className="audience-grid">
+              {audiences.map(([sym, title, text]) => (
+                <article className="audience-card" key={title}><div className="symbol">{sym}</div><h3>{title}</h3><p>{text}</p></article>
+              ))}
             </div>
-            <div className="pricing-details">
-              <ul>
-                <li>Know the hourly rate before your project starts</li>
-                <li>Agree scope and estimated hours upfront</li>
-                <li>AI-assisted workflows with human engineering oversight</li>
-                <li>Build, launch or improve real products with our team</li>
-              </ul>
-              <p className="pricing-caption">You stay in control of the scope and budget. Third-party services, subscriptions and infrastructure are separate unless included in your written estimate.</p>
-            </div>
+            <p className="initiative-note">Open to people and teams at different stages, not limited to funded startups or a particular academic background. The $10/hour rate applies to agreed engineering work. Scope, availability and project terms are confirmed before work begins. Participants under 18 may need parent/guardian or institutional approval to enter an agreement.</p>
           </div>
-          <p className="pricing-foot rv">A smarter way to use engineering time, so more of your budget goes into building, testing and getting your idea into the world.</p>
         </div>
       </section>
 
-      <section className="section" id="why-hybrid">
+      <section className="section bg-soft" id="why-hybrid">
         <div className="wrap">
           <div className="section-head rv">
             <div className="kicker">The problem with choosing just one</div>
@@ -345,7 +328,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="section bg-soft" id="approach">
+      <section className="section" id="approach">
         <div className="wrap">
           <div className="section-head rv">
             <div className="kicker">A different way to engineer</div>
@@ -369,7 +352,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="section" id="engineering">
+      <section className="section bg-soft" id="engineering">
         <div className="wrap">
           <div className="section-head rv">
             <div className="kicker">What we build</div>
@@ -384,7 +367,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="section bg-soft" id="process">
+      <section className="section" id="process">
         <div className="wrap">
           <div className="section-head rv">
             <div className="kicker">How we work</div>
@@ -395,38 +378,6 @@ const Home = () => {
             {steps.map(([title, text], i) => (
               <article className={`card step ${d(i)}`} key={title}><h3>{title}</h3><p>{text}</p></article>
             ))}
-          </div>
-          <div className="proof-note rv">Security and quality are part of the engineering process. We review and test work according to the agreed scope; no development process can promise zero defects or zero vulnerabilities.</div>
-        </div>
-      </section>
-
-      <section className="section" id="build">
-        <div className="wrap">
-          <div className="initiative on-dark rv">
-            <div className="initiative-top">
-              <div>
-                <div className="eyebrow">An initiative to make building more accessible</div>
-                <h2>Big ideas shouldn't wait for big budgets.</h2>
-                <p className="lead">Build your idea, launch a product or bring your next project to life with Skandrix. Get access to AI-powered, human-led engineering for just <strong style={{ color: '#fff' }}>$10 per hour</strong>, with practical support that goes beyond technology.</p>
-                <div className="chips">
-                  <span className="chip">Real engineering, not just vibe coding</span>
-                  <span className="chip">AI-assisted delivery</span>
-                  <span className="chip">Human expertise</span>
-                  <span className="chip">More than technology</span>
-                </div>
-              </div>
-              <div className="initiative-price">
-                <div className="price">$10</div>
-                <small>per engineering hour</small>
-                <Link className="btn btn-primary" to="/connect">Explore the programme ↗</Link>
-              </div>
-            </div>
-            <div className="audience-grid">
-              {audiences.map(([sym, title, text]) => (
-                <article className="audience-card" key={title}><div className="symbol">{sym}</div><h3>{title}</h3><p>{text}</p></article>
-              ))}
-            </div>
-            <p className="initiative-note">Open to people and teams at different stages, not limited to funded startups or a particular academic background. The $10/hour rate applies to agreed engineering work. Scope, availability and project terms are confirmed before work begins. Participants under 18 may need parent/guardian or institutional approval to enter an agreement.</p>
           </div>
         </div>
       </section>
@@ -452,10 +403,9 @@ const Home = () => {
           <h2>Have an idea, a product or an engineering challenge?</h2>
           <p>Tell us what you're working on. We'll start with the problem, understand what you need and explore whether Skandrix is the right partner.</p>
           <div className="hero-actions" style={{ justifyContent: 'center' }}>
-            <Link className="btn btn-primary" to="/connect">I want to build something ↗</Link>
+            <Link className="btn btn-primary" to="/build-with-us">I want to build something ↗</Link>
             <a className="btn btn-secondary" href="mailto:business@skandrix.com">Discuss a project</a>
           </div>
-          <p className="fineprint">AI tools support our engineering workflows; they do not replace human review or agreed delivery responsibility. Engineering pricing and additional programme support are subject to agreed scope, availability and written terms. Fundraising support does not guarantee investment and is not investment or placement advice.</p>
         </div>
       </section>
     </div>

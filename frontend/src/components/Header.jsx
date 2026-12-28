@@ -68,8 +68,7 @@ const Header = () => {
   const navLinks = [
     { path: '/', label: 'Startup Program' },
     { path: '/technology', label: 'Technology' },
-    { path: '/startups', label: 'Startups' },
-    { path: '/connect', label: 'Connect' }
+    { path: '/startups', label: 'Startups' }
   ];
 
   const getServiceSlug = (title) => {
@@ -162,7 +161,7 @@ const Header = () => {
 
             {/* Desktop CTA */}
             <div className="hidden md:block">
-              <Link to="/connect">
+              <Link to="/build-with-us">
                 <Button variant="default" size="sm">
                   Build with us
                 </Button>
@@ -261,7 +260,7 @@ const Header = () => {
               })}
               
               <div className="pt-6">
-                <Link to="/connect" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link to="/build-with-us" onClick={() => setIsMobileMenuOpen(false)}>
                   <Button variant="default" size="lg" className="w-full text-lg py-6" data-testid="mobile-cta-button">
                     Build with us
                   </Button>
