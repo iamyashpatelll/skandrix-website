@@ -43,7 +43,7 @@ const Footer = () => {
             </p>
             <div className="flex flex-col gap-3.5">
               <Link to="/" className="text-sm font-medium text-white/60 hover:text-white transition-colors">
-                Core
+                Startup Program
               </Link>
               <Link to="/technology" className="text-sm font-medium text-white/60 hover:text-white transition-colors">
                 Technology

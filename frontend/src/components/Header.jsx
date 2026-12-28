@@ -66,7 +66,7 @@ const Header = () => {
   }, [isMobileMenuOpen]);
 
   const navLinks = [
-    { path: '/', label: 'Core' },
+    { path: '/', label: 'Startup Program' },
     { path: '/technology', label: 'Technology' },
     { path: '/startups', label: 'Startups' },
     { path: '/connect', label: 'Connect' }
@@ -164,7 +164,7 @@ const Header = () => {
             <div className="hidden md:block">
               <Link to="/connect">
                 <Button variant="default" size="sm">
-                  Let's Talk
+                  Build with us
                 </Button>
               </Link>
             </div>
@@ -263,7 +263,7 @@ const Header = () => {
               <div className="pt-6">
                 <Link to="/connect" onClick={() => setIsMobileMenuOpen(false)}>
                   <Button variant="default" size="lg" className="w-full text-lg py-6" data-testid="mobile-cta-button">
-                    Let's Talk
+                    Build with us
                   </Button>
                 </Link>
               </div>
