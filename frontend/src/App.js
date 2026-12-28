@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 import Technology from "./pages/Technology";
 import Startups from "./pages/Startups";
 import Connect from "./pages/Connect";
+import BuildWithUs from "./pages/BuildWithUs";
 import ServiceDetail from "./pages/ServiceDetail";
 import AdminLogin from "./pages/admin/Login";
 import AdminDashboard from "./pages/admin/Dashboard";
@@ -38,6 +39,7 @@ function App() {
           <Route path="/startups" element={<><Header /><Startups /><Footer /></>} />
           <Route path="/services/:slug" element={<><Header /><ServiceDetail /><Footer /></>} />
           <Route path="/connect" element={<><Header /><Connect /><Footer /></>} />
+          <Route path="/build-with-us" element={<><Header /><BuildWithUs /><Footer /></>} />
 
           {/* Admin Routes */}
           <Route path="/admin/login" element={<AdminLogin />} />
