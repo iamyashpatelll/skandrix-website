@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import CountryCodePicker, { COUNTRIES } from '../components/CountryCodePicker';
 
 const CONTACT_EMAIL = 'business@skandrix.com';
+// Web3Forms access keys are public by design: they only allow sending to our inbox.
+const WEB3FORMS_KEY = process.env.REACT_APP_WEB3FORMS_KEY || '9af935b8-047a-45f4-a776-d1e07c582942';
 
 const css = `
 .skb{--ink:#0a0a0a;--muted:#5f6368;--soft:#f6f6f7;--line:#e7e7ea;--max:1160px;
@@ -54,6 +56,10 @@ const css = `
 .skb .fine{font-size:11px;color:#8a8a90;line-height:1.65;margin:0 0 14px}
 .skb .submit{border:0;width:100%;background:#0a0a0a;color:#fff;border-radius:999px;padding:16px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;transition:transform .25s ease,box-shadow .25s ease}
 .skb .submit:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.18)}
+.skb .submit:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+.skb .status.ok{background:#0a0a0a;color:#fff;border-color:#0a0a0a;animation:skb-pop .35s ease-out}
+.skb .status.err{background:#fff5f5;border-color:#f3c9c9;color:#7a1f1f}
+@keyframes skb-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .skb .status{margin-top:12px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:13px;font-size:12px;line-height:1.55;color:#2a2a2e}
 
 .skb .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -84,7 +90,9 @@ const empty = {
 const BuildWithUs = () => {
   const root = useRef(null);
   const [form, setForm] = useState(empty);
-  const [sent, setSent] = useState(false);
+  // idle | sending | sent | error
+  const [state, setState] = useState('idle');
+  const [botcheck, setBotcheck] = useState(false);
 
   useEffect(() => {
     const els = root.current ? root.current.querySelectorAll('.rv') : [];
@@ -101,28 +109,41 @@ const BuildWithUs = () => {
     ...f, support: f.support.includes(v) ? f.support.filter((x) => x !== v) : [...f.support, v],
   }));
 
-  // Not yet connected to a form service or the backend: opens the visitor's
-  // email app with the application filled in, addressed to Skandrix.
-  const submit = (e) => {
+  // Sends the application to Skandrix's inbox through Web3Forms.
+  const submit = async (e) => {
     e.preventDefault();
-    const lines = [
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      `Phone: ${(COUNTRIES.find((c) => c[0] === form.phone_country) || COUNTRIES[0])[2]} ${form.phone}`,
-      `I am a: ${form.applicant_type}`,
-      '',
-      `Project type: ${form.project_type}`,
-      `Stage: ${form.project_stage}`,
-      `Link: ${form.project_link || '-'}`,
-      '',
-      'Project description:',
-      form.project_description,
-      '',
-      `Support needed: ${form.support.length ? form.support.join(', ') : '-'}`,
-    ];
-    const subject = `Build with Skandrix application: ${form.name}`;
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-    setSent(true);
+    if (state === 'sending') return;
+    const dial = (COUNTRIES.find((c) => c[0] === form.phone_country) || COUNTRIES[0])[2];
+    setState('sending');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Build with Skandrix application: ${form.name}`,
+          from_name: 'Skandrix website',
+          replyto: form.email,
+          botcheck,
+          Name: form.name,
+          Email: form.email,
+          Phone: `${dial} ${form.phone}`,
+          'I am a': form.applicant_type,
+          'Project type': form.project_type,
+          Stage: form.project_stage,
+          'Project description': form.project_description,
+          Link: form.project_link || '-',
+          'Support needed': form.support.length ? form.support.join(', ') : '-',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
+      setState('sent');
+      setForm(empty);
+    } catch (err) {
+      console.error('Application failed to send:', err);
+      setState('error');
+    }
   };
 
   return (
@@ -194,10 +215,18 @@ const BuildWithUs = () => {
 
                   <div className="submit-row">
                     <p className="fine">By submitting, you agree that Skandrix may contact you about your application. Please don't include passwords or confidential material.</p>
-                    <button className="submit" type="submit">Send my application ↗</button>
-                    {sent && (
-                      <div className="status" role="status">
-                        Your email app should have opened with your application ready to send. Press send there to complete it. If nothing opened, email us at <a href={`mailto:${CONTACT_EMAIL}`} style={{ fontWeight: 700 }}>{CONTACT_EMAIL}</a>.
+                    <input type="checkbox" name="botcheck" checked={botcheck} onChange={(e) => setBotcheck(e.target.checked)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
+                    <button className="submit" type="submit" disabled={state === 'sending'}>
+                      {state === 'sending' ? 'Sending…' : 'Send my application ↗'}
+                    </button>
+                    {state === 'sent' && (
+                      <div className="status ok" role="status">
+                        <strong>Application sent. Thank you!</strong> We've received your details and will get back to you soon.
+                      </div>
+                    )}
+                    {state === 'error' && (
+                      <div className="status err" role="alert">
+                        Sorry, your application couldn't be sent. Please try again, or email us at <a href={`mailto:${CONTACT_EMAIL}`} style={{ fontWeight: 700 }}>{CONTACT_EMAIL}</a>.
                       </div>
                     )}
                   </div>
