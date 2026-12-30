@@ -8,6 +8,9 @@ import { Toaster } from '../components/ui/sonner';
 import { toast } from 'sonner';
 import { Mail, Calendar, CheckCircle2, Phone } from 'lucide-react';
 
+// Web3Forms access keys are public by design: they only allow sending to our inbox.
+const WEB3FORMS_KEY = process.env.REACT_APP_WEB3FORMS_KEY || '9af935b8-047a-45f4-a776-d1e07c582942';
+
 const Connect = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -15,6 +18,8 @@ const Connect = () => {
     message: ''
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [botcheck, setBotcheck] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -24,24 +29,45 @@ const Connect = () => {
     }));
   };
 
-  const handleSubmit = (e) => {
+  // Sends the message to Skandrix's inbox through Web3Forms.
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSending) return;
 
     if (!formData.name || !formData.email || !formData.message) {
       toast.error('Please fill in all fields');
       return;
     }
 
-    // Mock form submission
-    console.log('Form submitted:', formData);
-    toast.success('Message sent successfully! We\'ll be in touch soon.');
-    setIsSubmitted(true);
+    setIsSending(true);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `New message from Skandrix website: ${formData.name}`,
+          from_name: 'Skandrix website',
+          replyto: formData.email,
+          botcheck,
+          Name: formData.name,
+          Email: formData.email,
+          Message: formData.message,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
 
-    // Reset form after 3 seconds
-    setTimeout(() => {
+      toast.success('Message sent successfully! We\'ll be in touch soon.');
+      setIsSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
-      setIsSubmitted(false);
-    }, 3000);
+      setTimeout(() => setIsSubmitted(false), 3000);
+    } catch (err) {
+      console.error('Message failed to send:', err);
+      toast.error('Sorry, your message could not be sent. Please try again or email business@skandrix.com.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const trustPoints = [
@@ -198,13 +224,14 @@ const Connect = () => {
                       />
                     </div>
 
+                    <input type="checkbox" name="botcheck" checked={botcheck} onChange={(e) => setBotcheck(e.target.checked)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
                     <Button
                       type="submit"
                       size="lg"
                       className="w-full text-base"
-                      disabled={isSubmitted}
+                      disabled={isSubmitted || isSending}
                     >
-                      {isSubmitted ? 'Message Sent!' : 'Send Message'}
+                      {isSending ? 'Sending…' : isSubmitted ? 'Message Sent!' : 'Send Message'}
                     </Button>
                   </form>
                 </CardContent>
